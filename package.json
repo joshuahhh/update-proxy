@@ -1,0 +1,25 @@
+{
+  "name": "update-proxy",
+  "version": "0.0.4",
+  "license": "MIT",
+  "description": "A little gadget to make it easier to perform functional updates",
+  "scripts": {
+    "preinstall": "npx only-allow npm",
+    "build": "tsc --project tsconfig.build.json",
+    "test:watch": "vitest",
+    "test": "vitest run",
+    "tsc": "tsc",
+    "prepublishOnly": "npm run tsc && npm run test && npm run build"
+  },
+  "main": "lib/index.js",
+  "type": "module",
+  "files": [
+    "lib"
+  ],
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "prettier-plugin-organize-imports": "^4.2.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}
